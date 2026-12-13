@@ -4,54 +4,39 @@ import java.util.Arrays;
 import java.util.Scanner;
 
 public class Main {
-    static class Task implements Comparable<Task>{
-        int time, profit;
-        double ratio;
-
-        public Task(int time, int profit){
-            this.time = time;
-            this.profit = profit;
-            this.ratio = (double)profit / time;
-        }
-
-        @Override
-        public int compareTo(Task other) {
-            return Double.compare(other.ratio, this.ratio);
-        }
-    }
     public static void main(String[] args) {
         Scanner sc = new Scanner(System.in);
-
         int num = sc.nextInt();
-        Task[] tasks = new Task[num];
-        for(int i = 0; i < num; i++){
-            int time = sc.nextInt();
-            int profit = sc.nextInt();
-            tasks[i] = new Task(time, profit);
+
+        double[][] tasks = new double[num][2];
+
+        for (int i = 0; i < num; i++) {
+            tasks[i][0] = sc.nextDouble();
+            tasks[i][1] = sc.nextDouble();
         }
 
-        Arrays.sort(tasks);
+        Arrays.sort(tasks, (a, b) -> Double.compare(b[1] / b[0], a[1] / a[0]));
 
-        double totalProfit = 0;
-        int remainingHours = 40;
+        double remainingHours = 40, earnings = 0;
 
-        for(int i = 0; i < num; i++){
-            if(remainingHours == 0){
-                break;
-            }
-            if(tasks[i].time <= remainingHours){
-                totalProfit += tasks[i].profit;
-                remainingHours -= tasks[i].time;
+        for (int i = 0; i < num && remainingHours > 0; i++) {
+            double time = tasks[i][0];
+            double money = tasks[i][1];
+
+            if (time <= remainingHours) {
+                earnings += money;
+                remainingHours -= time;
             } else {
-                totalProfit += tasks[i].ratio * remainingHours;
+                earnings += money * (remainingHours / time);
                 remainingHours = 0;
             }
         }
 
-        if(totalProfit == (int)totalProfit){
-            System.out.println((int) totalProfit);
+        if(earnings == Math.floor(earnings)){
+            System.out.println((long) earnings);
         } else {
-            System.out.println(totalProfit);
+            System.out.println(earnings);
         }
+        sc.close();
     }
 }

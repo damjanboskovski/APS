@@ -8,34 +8,21 @@ public class Main {
         Scanner sc = new Scanner(System.in);
         int num = sc.nextInt();
 
-        int[] arrivalTime = new int[num];
-        int[] departTime = new int[num];
+        int[] arrivalTime = new int[num], departTime = new int[num];
 
-        for(int i = 0; i < num; i++){
-            arrivalTime[i] = sc.nextInt();
-            departTime[i] = sc.nextInt();
+        for(int i = 0; i < num; i++){ arrivalTime[i] = sc.nextInt(); departTime[i] = sc.nextInt(); }
+
+        Arrays.sort(arrivalTime); Arrays.sort(departTime);
+
+        int currentPlatform = 0, maxPlatform = 0, pointerArrival = 0, pointerDepart = 0;
+
+        while(pointerArrival < num && pointerDepart < num){
+            if(arrivalTime[pointerArrival] <= departTime[pointerDepart]){
+                currentPlatform++; pointerArrival++;
+                if(currentPlatform > maxPlatform){ maxPlatform = currentPlatform; }
+            } else { currentPlatform--; pointerDepart++; }
         }
 
-        Arrays.sort(arrivalTime);
-        Arrays.sort(departTime);
-
-        int currentPlatform = 0, maxPlatforms = 0;
-        int pointerArrival = 0, pointerDeparting = 0;
-
-        while(pointerArrival < num && pointerDeparting < num){
-            if(arrivalTime[pointerArrival] <= departTime[pointerDeparting]){
-                currentPlatform++;
-                pointerArrival++;
-                if(currentPlatform > maxPlatforms){
-                    maxPlatforms = currentPlatform;
-                }
-            } else {
-                currentPlatform--;
-                pointerDeparting++;
-            }
-        }
-
-        System.out.println(maxPlatforms);
-        sc.close();
+        System.out.println(maxPlatform); sc.close();
     }
 }

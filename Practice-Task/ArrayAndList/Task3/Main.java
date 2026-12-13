@@ -49,10 +49,10 @@ public class Main {
         public void insertAfterLenString(int lengthOfString){
             SLLNode<E> current = this.first;
             while(current != null){
-                if(((String)current.element).length() == lengthOfString){
-                    SLLNode<E> newNode = new SLLNode<>((E) "Target", current.next);
-                    current.next = newNode;
-                    current = newNode.next;
+                if(current.element.toString().length() == lengthOfString){
+                    SLLNode<E> target = new SLLNode<>((E)"Target", current.next);
+                    current.next = target;
+                    current = target.next;
                 } else {
                     current = current.next;
                 }

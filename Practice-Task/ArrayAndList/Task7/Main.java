@@ -50,38 +50,27 @@ public class Main {
         }
 
         public void rotateRight(int k){
-            if(this.firstNode == null || this.firstNode == this.lastNode || k <= 0){
-                return;
-            }
-            int cnt = 0;
-            DLLNode<E> currentNode = this.firstNode;
-            while(currentNode != null){
-                cnt++; currentNode = currentNode.nextNode;
-            }
+            if(this.firstNode == null || this.firstNode == this.lastNode){ return; }
 
-            k = k % cnt;
-            if(k == 0){
-                return;
-            }
+            int cnt = 0; DLLNode<E> currentNode = this.firstNode;
+            while(currentNode != null){ cnt++; currentNode = currentNode.nextNode; }
 
-            int stepsToNewLast = cnt - k;
-            DLLNode<E> newLast = this.firstNode;
-            for(int i = 1; i < stepsToNewLast; i++){
-                newLast = newLast.nextNode;
-            }
+            k = k % cnt; if(k == 0){ return; }
 
-            DLLNode<E> newFirst = newLast.nextNode;
+            DLLNode<E> newLastNode = this.firstNode;
+            for(int i = 1; i < cnt - k; i++){ newLastNode = newLastNode.nextNode; }
+
+            DLLNode<E> newFirstNode = newLastNode.nextNode;
 
             this.lastNode.nextNode = this.firstNode;
             this.firstNode.prevNode = this.lastNode;
 
-            newLast.nextNode = null;
-            newFirst.prevNode = null;
+            newLastNode.nextNode = null; newFirstNode.prevNode = null;
 
-            this.firstNode = newFirst;
-            this.lastNode = newLast;
+            this.firstNode = newFirstNode; this.lastNode = newLastNode;
         }
     }
+
     static void main(String[] args) {
         Scanner sc = new Scanner(System.in);
         int num = sc.nextInt();

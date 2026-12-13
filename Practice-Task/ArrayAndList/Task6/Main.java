@@ -47,33 +47,23 @@ public class Main {
         }
 
         public void moveStringWithLenToBeg(int lengthOfString){
-            if(this.firstNode == null){
-                return;
-            }
-
+            SLLNode<E> targetNode = null, targetPrevNode = null, prevNode = null;
             SLLNode<E> currentNode = this.firstNode;
-            SLLNode<E> prevNode = null;
-
-            SLLNode<E> targetNode = null;
-            SLLNode<E> targetPrev = null;
 
             while(currentNode != null){
-                if(((String)currentNode.element).length() == lengthOfString){
+                if(currentNode.element.toString().length() == lengthOfString){
                     targetNode = currentNode;
-                    targetPrev = prevNode;
+                    targetPrevNode = prevNode;
                 }
                 prevNode = currentNode;
                 currentNode = currentNode.nextNode;
             }
 
-            if(targetNode == null || targetNode == this.firstNode){
-                return;
-            }
+            if(targetNode == null || targetPrevNode == null){ return; }
 
-            targetPrev.nextNode = targetNode.nextNode;
+            targetPrevNode.nextNode = targetNode.nextNode;
             targetNode.nextNode = this.firstNode;
             this.firstNode = targetNode;
-
         }
     }
 

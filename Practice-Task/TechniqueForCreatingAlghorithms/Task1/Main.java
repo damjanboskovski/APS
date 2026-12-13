@@ -5,23 +5,16 @@ import java.util.Scanner;
 
 public class Main {
     public static void main(String[] args) {
-        Scanner sc = new Scanner(System.in);
-        int num = sc.nextInt();
+           Scanner sc = new Scanner(System.in);
+           int num = sc.nextInt();
 
-        int[] arrayList = new int[num];
+           int[] arr = new int[num];
 
-        for(int i = 0; i < num; i++){
-            arrayList[i] = sc.nextInt();
-        }
+           for(int i = 0; i < num; i++){ arr[i] = sc.nextInt(); }
+           Arrays.sort(arr);
 
-        Arrays.sort(arrayList);
-
-        StringBuilder sb = new StringBuilder();
-        for(int i = num - 1; i >= 0; i--){
-            sb.append(arrayList[i]);
-        }
-
-        System.out.println(sb.toString());
-        sc.close();
+           StringBuilder sb = new StringBuilder();
+           for(int i = num - 1; i >=0; i--){ sb.append(arr[i]); }
+           System.out.println(sb.toString()); sc.close();
     }
 }

@@ -46,36 +46,26 @@ public class Main {
         }
 
         public void moveStringWithLenToEnd(int lengthOfString){
-            if(this.first == null){
-                return;
-            }
-
-            SLLNode<E> frontTempNode = new SLLNode<>(null, null);
-            SLLNode<E> backTempNode = new SLLNode<>(null, null);
-            SLLNode<E> frontNode = frontTempNode;
-            SLLNode<E> backNode = backTempNode;
+            SLLNode<E> restHead = null, restTail = null;
+            SLLNode<E> moveHead = null, moveTail = null;
 
             SLLNode<E> current = this.first;
             while(current != null){
-                SLLNode<E> tempNode = current.next;
-                if(((String)current.element).length() == lengthOfString){
-                    backNode.next = current;
-                    backNode = current;
+                SLLNode<E> nextNode = current.next;
+                current.next = null;
+
+                if(current.element.toString().length() == lengthOfString){
+                    if(moveHead == null){ moveHead = moveTail = current;
+                    } else { moveTail.next = current; moveTail = current; }
                 } else {
-                    frontNode.next = current;
-                    frontNode = current;
+                    if(restHead == null){ restHead = restTail = current;
+                    } else { restTail.next = current; restTail = current; }
                 }
-                current = tempNode;
+                current = nextNode;
             }
 
-            backNode.next = null;
-
-            if(frontTempNode.next == null){
-                this.first = backTempNode.next;
-            } else {
-                this.first = frontTempNode.next;
-                frontNode.next = backTempNode.next;
-            }
+            if(restHead == null){ this.first = moveHead;
+            } else { restTail.next = moveHead; this.first = restHead; }
         }
     }
 

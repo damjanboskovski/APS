@@ -50,35 +50,23 @@ public class Main {
         }
 
         public void rotateLeft(int k){
-            if(this.firstNode == null || this.firstNode == this.lastNode || k <= 0){
-                return;
-            }
+            if(this.firstNode == null || this.firstNode == this.lastNode){ return; }
 
-            int cnt = 0;
-            DLLNode<E> currentNode  = this.firstNode;
-            while(currentNode != null){
-                cnt++;
-                currentNode = currentNode.nextNode;
-            }
+            int cnt = 0; DLLNode<E> currentNode = this.firstNode;
+            while(currentNode != null){ cnt++; currentNode = currentNode.nextNode; }
 
-            k = k % cnt;
-            if(k == 0){ return; }
+            k = k % cnt; if(k == 0){ return; }
 
-            DLLNode<E> newLast = this.firstNode;
-            for(int i = 1; i < k; i++){
-                newLast = newLast.nextNode;
-            }
+            DLLNode<E> newLastNode = this.firstNode;
+            for(int i = 1; i < k; i++){ newLastNode = newLastNode.nextNode; }
 
-            DLLNode<E> newFirst = newLast.nextNode;
+            DLLNode<E> newFirstNode = newLastNode.nextNode;
 
             this.lastNode.nextNode = this.firstNode;
             this.firstNode.prevNode = this.lastNode;
 
-            newLast.nextNode = null;
-            newFirst.prevNode = null;
-
-            this.firstNode = newFirst;
-            this.lastNode = newLast;
+            newLastNode.nextNode = null; newFirstNode.prevNode = null;
+            this.firstNode = newFirstNode; this.lastNode = newLastNode;
         }
     }
 

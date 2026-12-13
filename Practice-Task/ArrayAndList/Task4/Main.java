@@ -48,27 +48,18 @@ public class Main {
 
         @SuppressWarnings("unchecked")
         public void insertBeforeLenString(int lengthOfString){
-            if(this.first == null){
-                return;
-            }
+            SLLNode<E> dummy = new SLLNode<>(null, this.first);
+            SLLNode<E> current = dummy;
 
-            SLLNode<E> current = this.first;
-            if(((String)this.first.element).length() > lengthOfString){
-                this.first = new SLLNode<>((E)"Outlier", current);
-                current = this.first.next;
-            } else {
-                current = this.first;
-            }
-
-            while(current != null && current.next != null){
-                if(((String)current.next.element).length() > lengthOfString){
-                    SLLNode<E> newNode = new SLLNode<>((E)"Outlier", current.next);
-                    current.next = newNode;
-                    current = newNode.next;
+            while(current.next != null){
+                if(current.next.element.toString().length() > lengthOfString){
+                    current.next = new SLLNode<>((E)"Outlier", current.next);
+                    current = current.next.next;
                 } else {
                     current = current.next;
                 }
             }
+            this.first = dummy.next;
         }
     }
 

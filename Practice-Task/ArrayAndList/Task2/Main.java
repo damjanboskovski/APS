@@ -45,17 +45,13 @@ public class Main {
         }
 
         public void deleteShortString(int lengthForDeleting){
-            while(this.first != null && ((String) this.first.element).length() < lengthForDeleting){
+            while(this.first != null && this.first.element.toString().length() < lengthForDeleting){
                 this.first = this.first.next;
             }
 
-            if(this.first == null){
-                return;
-            }
-
             SLLNode<E> current = this.first;
-            while(current.next != null){
-                if(((String) current.next.element).length() < lengthForDeleting){
+            while(current != null && current.next != null){
+                if(current.next.element.toString().length() < lengthForDeleting){
                     current.next = current.next.next;
                 } else {
                     current = current.next;

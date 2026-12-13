@@ -4,43 +4,41 @@ import java.util.ArrayList;
 import java.util.Scanner;
 
 public class Main {
+
+    static String format(int[] array, int arrLen){
+        StringBuilder sb = new StringBuilder("{");
+        for(int i = 0; i < arrLen; i++){
+            if(i > 0){
+                sb.append(", ");
+            }
+            sb.append(array[i]);
+        }
+        return sb.append("}").toString();
+    }
+
     static void main(String[] args) {
         Scanner sc = new Scanner(System.in);
-        int num = sc.nextInt();
-        ArrayList<Integer> originalList = new ArrayList<Integer>();
-        int sum = 0;
+        int arrLength = sc.nextInt();
+        int[] arr = new int[arrLength];
+        long sum = 0;
 
-        for(int i = 0; i < num; i++){
-            originalList.add(sc.nextInt());
-            sum += originalList.get(i);
+        for(int i = 0; i < arrLength; i++){
+            arr[i] = sc.nextInt();
+            sum += arr[i];
         }
 
-        double avg = (double) sum / num;
+        System.out.println(format(arr, arrLength));
 
-        System.out.print("{");
-        for(int i = 0; i < num; i++){
-            System.out.print(originalList.get(i));
-            if(i < num - 1){
-                System.out.print(",");
-            }
-        }
-        System.out.println("}");
+        int[] newArr = new int[arrLength];
+        int newArrLen = 0;
+        double avg = (double)sum/arrLength;
 
-        ArrayList<Integer> transformedList = new ArrayList<>();
-
-        for(int value : originalList){
-            if( value >= avg ){
-                transformedList.add(value);
+        for(int i = 0; i < arrLength; i++){
+            if(arr[i] >= avg){
+                newArr[newArrLen++] = arr[i];
             }
         }
 
-        System.out.print("{");
-        for(int i = 0; i < transformedList.size(); i++){
-            System.out.print(transformedList.get(i));
-            if(i < transformedList.size() - 1){
-                System.out.print(",");
-            }
-        }
-        System.out.print("}");
+        System.out.println(format(newArr, newArrLen));
     }
 }
