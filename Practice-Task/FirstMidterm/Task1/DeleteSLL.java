@@ -179,19 +179,15 @@ public class DeleteSLL {
     public static void change(SLL<Integer> list, int br) {
         int cnt = 0;
         SLLNode<Integer> firstOccurance = null;
-        SLLNode<Integer> currentNode = list.getFirst();
 
-        while(currentNode != null){
-            if(currentNode.element.equals(br)){
+        for(SLLNode<Integer> i = list.getFirst(); i != null; i = i.succ){
+            if(i.element.equals(br)){
                 cnt++;
-                if(firstOccurance == null){
-                    firstOccurance = currentNode;
-                }
+                if(firstOccurance == null){ firstOccurance = i; }
             }
-            currentNode = currentNode.succ;
         }
 
-        if(cnt % 2 != 0 && firstOccurance != null){
+        if(cnt % 2 == 1){
             list.insertBefore(br, firstOccurance);
         }
     }
@@ -209,6 +205,5 @@ public class DeleteSLL {
         change(list1,br);
         System.out.println(list1);
 
-        scan.close();
     }
 }
